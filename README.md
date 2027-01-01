@@ -1,12 +1,22 @@
 # ShashSignal Beta 1
 
-Free radio and live TV for Mac, Android, iPhone, iPad, and Windows.
+ShashSignal is a free player for Indian FM radio and live TV, with music,
+news, and regional programming. It is made for people living away from
+their home city or country who want to keep up with familiar stations.
+Beta builds are available for Mac, Android, iPhone, iPad, and Windows.
+
+ShashSignal is a playback interface for existing live feeds. It connects
+directly to the provider and plays a feed only if it is already available
+from your location. The app does not host or rebroadcast programming,
+bypass geographic restrictions or paywalls, or help anyone access
+copyrighted content without permission. Broadcasters and other rights
+holders retain their rights, and their terms apply.
 
 ShashSignal inserts no ads, collects no user data, and requires no account.
 Broadcasters may include ads in their feeds, and stream providers receive
 ordinary connection information when you tune in. See [Privacy](PRIVACY.md).
 
-Version 1.0 Beta 1 is a private test release.
+[Version 1.0 Beta 1](https://github.com/pbarya/ShashSignal/releases/tag/v1.0.0-beta.1) is a public prerelease.
 
 The shared catalog contains 526 radio streams and 26 live TV channels. The regional catalog, playlist choices and stream availability can change independently of the app. The Mac build uses the Aaj Tak HD feed.
 
@@ -23,7 +33,7 @@ The shared catalog contains 526 radio streams and 26 live TV channels. The regio
 - Android. Test a clean install and upgrade, audio and video, quality changes, camera focus handoff and Android Automotive gear signals on the actual BYD. Verify parked-only behaviour in a stationary test environment before relying on it.
 - iOS. Build and run on a simulator and signed physical iPhone and iPad. Test landscape, audio interruptions and stream playback. Add release app icons and archive with Apple Distribution before TestFlight.
 - Windows. Run on Windows with VLC installed. Verify startup, station selection, stream handoff and fullscreen in VLC.
-- Distribution. Sign and notarize the Mac package for external testers. Confirm packaging, streaming permissions and distribution terms for third-party station feeds before public release. Publish a privacy disclosure describing the app’s requests to broadcasters and stream hosts. This folder contains a private beta with no publication or store submission.
+- Distribution. Sign and notarize the Mac package for external testers. Confirm packaging, streaming permissions and distribution terms for third-party station feeds before public release. Publish a privacy disclosure describing the app’s requests to broadcasters and stream hosts. This prerelease is available on GitHub and has no app store submission.
 
 ## Rebuild
 
