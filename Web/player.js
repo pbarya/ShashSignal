@@ -41,11 +41,12 @@ function markActive() {
 }
 
 function describe(station) {
-  return [station.region, station.languages, station.section].filter(Boolean).join(' · ');
+  return [station.region, station.languages, station.section, station.sourceType].filter(Boolean).join(' · ');
 }
 
 function belongsToTab(station) {
-  if (type === 'radio' || type === 'tv') return station.kind === type;
+  if (type === 'radio') return station.kind === 'radio';
+  if (type === 'tv') return station.kind === 'tv' || (station.kind === 'provider' && station.live === true);
   if (type === 'favourites') return favourites.has(station.url);
   if (type === 'News') return [station.group, station.section].some(value => /news/i.test(value || ''));
   return [station.group, station.region, station.languages, station.section]
@@ -61,15 +62,23 @@ function render() {
   count.textContent = `${label} · ${matches.length}`;
   catalog.replaceChildren(...matches.map(station => {
     const row = document.createElement('li');
-    const button = document.createElement('button');
+    const external = station.kind === 'provider';
+    const button = document.createElement(external ? 'a' : 'button');
     const summary = document.createElement('small');
     const heart = document.createElement('button');
     button.className = 'station';
     button.station = station;
-    button.textContent = station.name;
+    button.textContent = station.name + (external ? ' ↗' : '');
     summary.textContent = describe(station);
     button.append(summary);
-    button.addEventListener('click', () => selectStation(station));
+    if (external) {
+      button.href = station.url;
+      button.target = '_blank';
+      button.rel = 'noopener noreferrer';
+      button.setAttribute('aria-label', `${station.name} — open official viewing site in a new tab`);
+    } else {
+      button.addEventListener('click', () => selectStation(station));
+    }
     heart.className = 'favourite';
     setFavourite(station, heart);
     heart.addEventListener('click', () => {
@@ -86,6 +95,8 @@ function render() {
     row.append(button, heart);
     return row;
   }));
+  const canStep = matches.some(station => station.kind !== 'provider');
+  byId('previous').disabled = byId('next').disabled = !canStep;
   markActive();
 }
 
@@ -174,6 +185,7 @@ function start(media, request) {
 }
 
 function selectStation(station) {
+  if (station.kind === 'provider') return;
   const request = ++playbackRequest;
   activeStation = station;
   const media = currentMedia();
@@ -194,9 +206,10 @@ function selectStation(station) {
   markActive();
   title.textContent = station.name;
   detail.textContent = describe(station);
-  provider.href = station.url;
+  const playbackURL = isTV ? (station.macPlaybackURL || station.url) : station.url;
+  provider.href = playbackURL;
   provider.hidden = false;
-  const address = new URL(station.url);
+  const address = new URL(playbackURL);
   const secure = address.protocol === 'https:';
   playButton.disabled = videoPlay.disabled = !secure;
   if (!secure) {
@@ -238,11 +251,12 @@ function selectStation(station) {
 }
 
 function move(direction) {
-  if (!matches.length) return;
-  const index = matches.indexOf(activeStation);
-  const next = index < 0 ? (direction > 0 ? 0 : matches.length - 1)
-    : (index + direction + matches.length) % matches.length;
-  selectStation(matches[next]);
+  const playable = matches.filter(station => station.kind !== 'provider');
+  if (!playable.length) return;
+  const index = playable.indexOf(activeStation);
+  const next = index < 0 ? (direction > 0 ? 0 : playable.length - 1)
+    : (index + direction + playable.length) % playable.length;
+  selectStation(playable[next]);
 }
 
 function togglePlayback() {
@@ -267,6 +281,13 @@ async function loadCatalog(filename, kind) {
   if (!response.ok) throw new Error('Station catalog unavailable');
   return (await response.json()).filter(station => /^https?:\/\//i.test(station.url))
     .map(station => ({ ...station, kind }));
+}
+
+async function loadOfficialSources() {
+  const response = await fetch('./official-sources.json?v=1');
+  if (!response.ok) throw new Error('Official viewing directory unavailable');
+  return (await response.json()).filter(station => /^https:\/\//i.test(station.url))
+    .map(station => ({ ...station, kind: 'provider', sourceType: `Official link · ${station.sourceType}` }));
 }
 
 for (const tab of tabs) {
@@ -320,8 +341,9 @@ video.addEventListener('pause', showControls);
 video.addEventListener('resize', updateResolution);
 
 try {
-  const [radio, tv] = await Promise.all([loadCatalog('stations', 'radio'), loadCatalog('television', 'tv')]);
-  stations = [...radio, ...tv];
+  const [radio, tv, official] = await Promise.all([loadCatalog('stations', 'radio'), loadCatalog('television', 'tv'),
+    loadOfficialSources().catch(error => { console.warn(error); return []; })]);
+  stations = [...radio, ...tv, ...official];
   render();
   buildRail();
 } catch {

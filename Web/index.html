@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#09191e">
-<meta name="description" content="Listen to Indian radio and watch live news and music TV.">
+<meta name="description" content="Listen to Indian radio, watch live TV, and discover Indian movies, sports, travel and wildlife programming.">
 <title>ShashSignal · Indian Radio &amp; TV</title>
-<link rel="stylesheet" href="./style.css?v=3">
+<link rel="stylesheet" href="./style.css?v=4">
 <script defer src="https://cdn.jsdelivr.net/npm/hls.js@1.6.15/dist/hls.min.js"
   integrity="sha384-iZBI1/lW9u8FcBjxuQ8nPTsU7TXhZNtzkV8H3gQHSTgz+VYQoKWqGlBHqhO84alJ"
   crossorigin="anonymous"></script>
-<script type="module" src="./player.js?v=2"></script>
+<script type="module" src="./player.js?v=4"></script>
 </head>
 <body>
 <header>
@@ -20,6 +20,13 @@
 <nav class="filters" aria-label="Channel categories">
   <button type="button" data-type="radio" aria-pressed="true">Radio</button>
   <button type="button" data-type="tv" aria-pressed="false">Live TV</button>
+  <button type="button" data-type="News" aria-pressed="false">News</button>
+  <button type="button" data-type="Music TV" aria-pressed="false">Music TV</button>
+  <button type="button" data-type="Movies" aria-pressed="false">Movies</button>
+  <button type="button" data-type="Sports" aria-pressed="false">Sports</button>
+  <button type="button" data-type="Lifestyle" aria-pressed="false">Lifestyle</button>
+  <button type="button" data-type="Wildlife" aria-pressed="false">Wildlife</button>
+  <button type="button" data-type="Documentaries" aria-pressed="false">Documentaries</button>
   <button type="button" data-type="favourites" aria-pressed="false">Favourites</button>
   <button type="button" data-type="Lucknow" aria-pressed="false">Lucknow</button>
   <button type="button" data-type="Delhi" aria-pressed="false">Delhi</button>
@@ -27,7 +34,6 @@
   <button type="button" data-type="Hindi" aria-pressed="false">Hindi</button>
   <button type="button" data-type="Punjabi" aria-pressed="false">Punjabi</button>
   <button type="button" data-type="Haryanvi music" aria-pressed="false">Haryanvi music</button>
-  <button type="button" data-type="News" aria-pressed="false">News</button>
 </nav>
 <main>
   <section class="player" aria-labelledby="now-playing">
@@ -69,6 +75,6 @@
     <ul id="stations"></ul>
   </section>
 </main>
-<footer>Playback depends on the provider and your location. <a href="https://github.com/pbarya/ShashSignal/blob/main/PRIVACY.md">Privacy</a></footer>
+<footer>Playback depends on the provider and your location. Official viewing links open the provider’s own site, where ads, login or regional restrictions may apply. <a href="https://github.com/pbarya/ShashSignal/blob/main/PRIVACY.md">Privacy</a></footer>
 </body>
 </html>

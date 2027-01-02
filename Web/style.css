@@ -49,6 +49,8 @@ button[aria-pressed=true], #play { background: var(--mint); color: #09191e; }
 ul { list-style: none; padding: .2rem; margin: 0; display: grid; gap: .4rem; max-height: 66dvh; overflow: auto; }
 li { display: flex; gap: .3rem; border-radius: .9rem; background: var(--panel); }
 li .station { flex: 1; min-width: 0; text-align: left; }
+li a.station { display: block; min-height: 44px; padding: .5rem .9rem; color: inherit; text-decoration: none; font-weight: 650; border-radius: .9rem; }
+li a.station:hover { box-shadow: inset 0 0 0 1px var(--mint); }
 button[aria-current=true] { box-shadow: inset 0 0 0 2px var(--mint); }
 li .favourite { color: var(--gold); font-size: 1.3rem; }
 small { display: block; font-weight: 400; overflow-wrap: anywhere; }
@@ -85,6 +87,7 @@ body:has(#video-stage.expanded) { overflow: hidden; }
   .video-actions button { padding-inline: .45rem; font-size: .875rem; }
 }
 @media (min-width: 52rem) {
+  .filters { flex-wrap: wrap; }
   main { grid-template-columns: minmax(0, 5fr) minmax(18rem, 4fr); gap: clamp(1rem, 2vw, 2rem); }
   .catalog ul { max-height: max(22rem, calc(100dvh - 12rem)); }
   #video-stage:not(.expanded) video { max-height: 65dvh; }

@@ -1,0 +1,16 @@
+[
+  {"name":"Shemaroo Bollywood","url":"https://watch.plex.tv/live-tv/channel/shemaroo-bollywood","group":"Movies","section":"Movies","languages":"Hindi","region":"India","sourceType":"Live TV on Plex","live":true},
+  {"name":"Goldmines Bollywood","url":"https://www.youtube.com/channel/UCOF23vGxkbhN4wl7ROrgXsA","group":"Movies","section":"Movies","languages":"Hindi","region":"India","sourceType":"On-demand films"},
+  {"name":"Goldmines","url":"https://www.youtube.com/channel/UCyoXW-Dse7fURq30EWl_CUA","group":"Movies","section":"Movies","languages":"Hindi","region":"India","sourceType":"On-demand films"},
+  {"name":"Shemaroo Movies","url":"https://www.youtube.com/channel/UCBOmfqgTZi7yDp4-3Lr_3lA","group":"Movies","section":"Movies","languages":"Hindi","region":"India","sourceType":"On-demand films"},
+  {"name":"DD Sports / Prasar Bharati Sports","url":"https://www.youtube.com/channel/UCX2eNtU1ZG3x4OpdP2UIlJA","group":"Sports","section":"Sports","languages":"Hindi, English","region":"India","sourceType":"Selected live events and highlights"},
+  {"name":"Indian Football (AIFF)","url":"https://www.youtube.com/channel/UCjiPxzIyNtfQ2HZZ1eVjZlg","group":"Sports","section":"Sports","languages":"English, Hindi","region":"India","sourceType":"Selected live matches and highlights"},
+  {"name":"Hockey India","url":"https://www.youtube.com/channel/UCzjjk4TRRHB5I47k2rn_TNQ","group":"Sports","section":"Sports","languages":"English, Hindi","region":"India","sourceType":"Matches and highlights"},
+  {"name":"DD Kisan","url":"https://www.youtube.com/channel/UCnDfmcUyhgJp6xC1LmBLfUg","group":"Lifestyle","section":"Lifestyle","languages":"Hindi","region":"India","sourceType":"Live TV and programmes","live":true},
+  {"name":"Travelxp","url":"https://www.travelxp.com/en/where-to-watch","group":"Lifestyle","section":"Lifestyle","languages":"English, Hindi","region":"India","sourceType":"Official viewing options"},
+  {"name":"Sanjeev Kapoor Khazana","url":"https://www.youtube.com/channel/UCmoX4QULJ9MB00xW4coMiOw","group":"Lifestyle","section":"Lifestyle","languages":"Hindi, English","region":"India","sourceType":"Food and cooking videos"},
+  {"name":"WildFilmsIndia","url":"https://www.youtube.com/channel/UCixvwLpO_pk4uVOkkkqP3Mw","group":"Wildlife","section":"Wildlife · Documentaries","languages":"English, Hindi","region":"India","sourceType":"Nature and documentary videos"},
+  {"name":"Nature inFocus","url":"https://natureinfocus.in/productions/","group":"Wildlife","section":"Wildlife · Documentaries","languages":"English","region":"India","sourceType":"Documentary films"},
+  {"name":"Wildlife Trust of India","url":"https://www.youtube.com/channel/UCo-sUfVVAmlduiOu0a6RSHA","group":"Wildlife","section":"Wildlife · Documentaries","languages":"English, Hindi","region":"India","sourceType":"Conservation films"},
+  {"name":"EPIC TV","url":"https://www.youtube.com/channel/UCUOJBde9-K1CKiOzwO8hQIg","group":"Documentaries","section":"Documentaries · Lifestyle","languages":"Hindi","region":"India","sourceType":"History, culture and food programmes"}
+]
