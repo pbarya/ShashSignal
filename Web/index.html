@@ -3,34 +3,69 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#102428">
+<meta name="theme-color" content="#09191e">
 <meta name="description" content="Listen to Indian radio and watch live news and music TV.">
 <title>ShashSignal · Indian Radio &amp; TV</title>
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style.css?v=2">
 <script defer src="https://cdn.jsdelivr.net/npm/hls.js@1.6.15/dist/hls.min.js"
   integrity="sha384-iZBI1/lW9u8FcBjxuQ8nPTsU7TXhZNtzkV8H3gQHSTgz+VYQoKWqGlBHqhO84alJ"
   crossorigin="anonymous"></script>
-<script type="module" src="./player.js"></script>
+<script type="module" src="./player.js?v=2"></script>
 </head>
 <body>
-<header><div class="brand">ShashSignal</div><span>v0 Beta</span></header>
+<header>
+  <div class="brand"><img src="../Android/res/drawable-nodpi/radio.png" alt="" width="48" height="48">ShashSignal</div>
+  <input id="search" type="search" aria-label="Search all channels" placeholder="Search all channels">
+</header>
+<nav class="filters" aria-label="Channel categories">
+  <button type="button" data-type="radio" aria-pressed="true">Radio</button>
+  <button type="button" data-type="tv" aria-pressed="false">Live TV</button>
+  <button type="button" data-type="favourites" aria-pressed="false">Favourites</button>
+  <button type="button" data-type="Lucknow" aria-pressed="false">Lucknow</button>
+  <button type="button" data-type="Delhi" aria-pressed="false">Delhi</button>
+  <button type="button" data-type="Kanpur" aria-pressed="false">Kanpur</button>
+  <button type="button" data-type="Hindi" aria-pressed="false">Hindi</button>
+  <button type="button" data-type="Punjabi" aria-pressed="false">Punjabi</button>
+  <button type="button" data-type="Haryanvi music" aria-pressed="false">Haryanvi music</button>
+  <button type="button" data-type="News" aria-pressed="false">News</button>
+</nav>
 <main>
-  <h1>Indian radio &amp; TV</h1>
   <section class="player" aria-labelledby="now-playing">
-    <h2 id="now-playing">Choose a station</h2>
-    <video controls playsinline hidden aria-label="Live television"></video>
-    <audio controls hidden aria-label="Live radio"></audio>
-    <p id="status" role="status">Select a channel from the list.</p>
+    <p id="status" role="status">Ready</p>
+    <h1 id="now-playing">Choose a station</h1>
+    <p id="station-detail">Indian radio &amp; live TV</p>
+    <audio hidden aria-label="Live radio"></audio>
+    <div id="video-stage" hidden>
+      <video playsinline aria-label="Live television"></video>
+      <button id="reveal" type="button" aria-label="Show video controls"></button>
+      <div id="video-panel">
+        <div class="video-actions">
+          <div class="video-transport">
+            <button id="video-play" type="button">Play</button>
+            <button id="mute" type="button" aria-pressed="false">Mute</button>
+          </div>
+          <button id="gear" type="button" title="Video quality" aria-label="Video quality" aria-expanded="false" aria-controls="quality-menu">⚙</button>
+          <button id="expand" type="button">Full screen</button>
+        </div>
+        <div id="quality-menu" hidden>
+          <label for="quality">Video quality</label>
+          <select id="quality"><option value="-1">Auto</option></select>
+          <span id="resolution"></span>
+        </div>
+        <p id="video-status" aria-live="polite"></p>
+        <div id="channel-rail" aria-label="Live TV channels"></div>
+      </div>
+    </div>
+    <label class="volume" for="volume">Volume <input id="volume" type="range" min="0" max="1" step=".05" value="1"></label>
+    <div class="transport">
+      <button id="previous" type="button" aria-label="Previous channel">❮</button>
+      <button id="play" type="button" disabled>Play</button>
+      <button id="next" type="button" aria-label="Next channel">❯</button>
+    </div>
     <a id="provider" target="_blank" rel="noopener noreferrer" hidden>Open provider stream ↗</a>
   </section>
   <section class="catalog" aria-label="Station directory">
-    <div class="filters" role="group" aria-label="Station type">
-      <button type="button" data-type="radio" aria-pressed="true">Radio</button>
-      <button type="button" data-type="tv" aria-pressed="false">Live TV</button>
-    </div>
-    <label for="search">Find a station</label>
-    <input id="search" type="search" placeholder="Search by name, city, or language">
-    <p id="count" role="status"></p>
+    <h2 id="count" aria-live="polite"></h2>
     <ul id="stations"></ul>
   </section>
 </main>

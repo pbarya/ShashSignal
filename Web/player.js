@@ -1,47 +1,183 @@
-const catalog = document.querySelector('#stations');
-const search = document.querySelector('#search');
-const count = document.querySelector('#count');
-const status = document.querySelector('#status');
-const title = document.querySelector('#now-playing');
-const provider = document.querySelector('#provider');
+const byId = id => document.getElementById(id);
+const [catalog, search, count, status, title, detail, provider, stage, rail, gear, qualityMenu,
+  quality, resolution, expand, playButton, videoPlay, reveal] = [
+  'stations', 'search', 'count', 'status', 'now-playing', 'station-detail', 'provider',
+  'video-stage', 'channel-rail', 'gear', 'quality-menu', 'quality', 'resolution',
+  'expand', 'play', 'video-play', 'reveal',
+].map(byId);
 const audio = document.querySelector('audio');
 const video = document.querySelector('video');
 const tabs = [...document.querySelectorAll('[data-type]')];
+const mute = byId('mute');
+const videoStatus = byId('video-status');
 
-let stations = { radio: [], tv: [] };
+let stations = [];
+let matches = [];
 let type = 'radio';
 let activeStation;
 let player;
 let playbackRequest = 0;
+let hideControls;
+let favourites = new Set();
+
+try {
+  favourites = new Set(JSON.parse(localStorage.getItem('shashsignal-favourites') || '[]'));
+} catch {
+  // Favourites still work for the current visit.
+}
+
+function setFavourite(station, button) {
+  const saved = favourites.has(station.url);
+  button.textContent = saved ? '♥' : '♡';
+  button.setAttribute('aria-pressed', String(saved));
+  button.setAttribute('aria-label', `Favourite ${station.name}`);
+}
+
+function markActive() {
+  for (const button of [...catalog.querySelectorAll('.station'), ...rail.children]) {
+    if (button.station === activeStation) button.setAttribute('aria-current', 'true');
+    else button.removeAttribute('aria-current');
+  }
+}
+
+function describe(station) {
+  return [station.region, station.languages, station.section].filter(Boolean).join(' · ');
+}
+
+function belongsToTab(station) {
+  if (type === 'radio' || type === 'tv') return station.kind === type;
+  if (type === 'favourites') return favourites.has(station.url);
+  if (type === 'News') return [station.group, station.section].some(value => /news/i.test(value || ''));
+  return [station.group, station.region, station.languages, station.section]
+    .some(value => (value || '').toLowerCase().includes(type.toLowerCase()));
+}
 
 function render() {
   const query = search.value.trim().toLowerCase();
-  const matches = stations[type].filter(station =>
-    [station.name, station.region, station.languages, station.section, station.group]
-      .join(' ').toLowerCase().includes(query));
-  count.textContent = matches.length ? `${matches.length} stations` : 'No stations found.';
+  matches = stations.filter(station => query
+    ? `${station.name} ${describe(station)} ${station.group}`.toLowerCase().includes(query)
+    : belongsToTab(station));
+  const label = query ? 'Search results' : tabs.find(tab => tab.dataset.type === type).textContent;
+  count.textContent = `${label} · ${matches.length}`;
   catalog.replaceChildren(...matches.map(station => {
     const row = document.createElement('li');
     const button = document.createElement('button');
-    const detail = document.createElement('small');
-    button.type = 'button';
+    const summary = document.createElement('small');
+    const heart = document.createElement('button');
+    button.className = 'station';
+    button.station = station;
     button.textContent = station.name;
-    detail.textContent = [station.region, station.languages, station.section].filter(Boolean).join(' · ');
-    button.append(detail);
-    if (station === activeStation) button.setAttribute('aria-current', 'true');
-    button.addEventListener('click', () => {
-      catalog.querySelector('[aria-current]')?.removeAttribute('aria-current');
-      button.setAttribute('aria-current', 'true');
-      play(station, type);
+    summary.textContent = describe(station);
+    button.append(summary);
+    button.addEventListener('click', () => selectStation(station));
+    heart.className = 'favourite';
+    setFavourite(station, heart);
+    heart.addEventListener('click', () => {
+      if (favourites.has(station.url)) favourites.delete(station.url);
+      else favourites.add(station.url);
+      try {
+        localStorage.setItem('shashsignal-favourites', JSON.stringify([...favourites]));
+      } catch {
+        // The browser may block local storage.
+      }
+      setFavourite(station, heart);
+      if (type === 'favourites' && !query) render();
     });
-    row.append(button);
+    row.append(button, heart);
     return row;
   }));
+  markActive();
 }
 
-function play(station, stationType) {
+function currentMedia() {
+  return activeStation?.kind === 'tv' ? video : audio;
+}
+
+function updatePlayButtons() {
+  const label = currentMedia().paused ? 'Play' : 'Pause';
+  playButton.textContent = videoPlay.textContent = label;
+}
+
+function report(message) {
+  status.textContent = message;
+  videoStatus.textContent = activeStation?.kind === 'tv' && message !== 'Playing live' ? message : '';
+}
+
+function updateResolution() {
+  resolution.textContent = video.videoHeight ? `Playing at ${video.videoHeight}p` : '';
+  if (quality.options.length === 1) {
+    resolution.textContent = [resolution.textContent, 'Auto only'].filter(Boolean).join(' · ');
+  }
+}
+
+function updateQualities() {
+  quality.replaceChildren(new Option('Auto', '-1'));
+  const byHeight = new Map();
+  for (const [index, level] of (player?.levels || []).entries()) {
+    if (level.height > 0) byHeight.set(level.height, index);
+  }
+  for (const [height, index] of [...byHeight].sort(([left], [right]) => right - left)) {
+    quality.add(new Option(`${height}p`, String(index)));
+  }
+  updateResolution();
+}
+
+function showControls() {
+  stage.classList.remove('controls-hidden');
+  clearTimeout(hideControls);
+  if (!stage.classList.contains('expanded') || !qualityMenu.hidden || video.paused) return;
+  hideControls = setTimeout(() => {
+    if (!video.paused && qualityMenu.hidden && !byId('video-panel').querySelector(':focus-visible')) {
+      stage.classList.add('controls-hidden');
+    }
+  }, 3500);
+}
+
+function showQuality(open) {
+  qualityMenu.hidden = !open;
+  gear.setAttribute('aria-expanded', String(open));
+  showControls();
+}
+
+function syncFullScreen() {
+  const expanded = document.fullscreenElement === stage || stage.classList.contains('viewport');
+  stage.classList.toggle('expanded', expanded);
+  expand.textContent = expanded ? 'Exit full screen' : 'Full screen';
+  showControls();
+}
+
+async function leaveFullScreen() {
+  if (document.fullscreenElement === stage) await document.exitFullscreen();
+  stage.classList.remove('viewport');
+  syncFullScreen();
+}
+
+async function toggleFullScreen() {
+  if (stage.classList.contains('expanded')) {
+    await leaveFullScreen();
+    return;
+  }
+  try {
+    if (!stage.requestFullscreen) throw new Error('Page full screen unavailable');
+    await stage.requestFullscreen();
+  } catch {
+    stage.classList.add('viewport');
+  }
+  syncFullScreen();
+}
+
+function start(media, request) {
+  media.play().catch(error => {
+    if (request !== playbackRequest || error.name === 'AbortError') return;
+    report(error.name === 'NotAllowedError' ? 'Press Play to start.' : 'Playback could not start. Try the provider stream.');
+  });
+}
+
+function selectStation(station) {
   const request = ++playbackRequest;
-  const media = stationType === 'tv' ? video : audio;
+  activeStation = station;
+  const media = currentMedia();
+  const isTV = media === video;
   player?.destroy();
   player = undefined;
   for (const element of [audio, video]) {
@@ -49,66 +185,145 @@ function play(station, stationType) {
     element.pause();
     element.removeAttribute('src');
     element.load();
-    element.hidden = true;
   }
-
-  activeStation = station;
+  showQuality(false);
+  if (!isTV && stage.classList.contains('expanded')) void leaveFullScreen();
+  stage.hidden = !isTV;
+  updateQualities();
+  updatePlayButtons();
+  markActive();
   title.textContent = station.name;
+  detail.textContent = describe(station);
   provider.href = station.url;
   provider.hidden = false;
   const address = new URL(station.url);
-  const unavailable = 'This stream couldn’t play in your browser. Try opening the provider stream.';
-  if (address.protocol !== 'https:') {
-    status.textContent = 'This provider only offers an HTTP stream. Open it directly to try playback.';
+  const secure = address.protocol === 'https:';
+  playButton.disabled = videoPlay.disabled = !secure;
+  if (!secure) {
+    report('This provider uses HTTP. Open its stream directly to try playback.');
     return;
   }
 
-  media.hidden = false;
-  status.textContent = 'Connecting to the station…';
-  media.onplaying = () => { status.textContent = 'Playing live'; };
-  media.onerror = () => { status.textContent = unavailable; };
-  const start = () => media.play().catch(error => {
-    if (request !== playbackRequest || error.name === 'AbortError') return;
-    status.textContent = error.name === 'NotAllowedError' ? 'Press Play to start.' : unavailable;
-  });
-  if (/\.m3u8(?:$|\?)/i.test(address.href) &&
-      !media.canPlayType('application/vnd.apple.mpegurl')) {
-    if (!window.Hls?.isSupported()) {
-      status.textContent = unavailable;
-      return;
-    }
+  const unavailable = 'This stream couldn’t play in your browser. Try the provider stream.';
+  report('Connecting to the station…');
+  media.onplaying = () => report('Playing live');
+  media.onerror = () => report(unavailable);
+  const isHls = /\.m3u8(?:$|\?)/i.test(address.href);
+  const nativeHls = media.canPlayType('application/vnd.apple.mpegurl');
+  if (isHls && window.Hls?.isSupported() && (isTV || !nativeHls)) {
     player = new window.Hls();
     player.on(window.Hls.Events.ERROR, (_event, error) => {
-      if (error.fatal) status.textContent = unavailable;
+      if (request !== playbackRequest || !error.fatal) return;
+      player.destroy();
+      player = undefined;
+      updateQualities();
+      if (nativeHls) {
+        media.src = address.href;
+        start(media, request);
+      } else {
+        report(unavailable);
+      }
     });
-    player.on(window.Hls.Events.MANIFEST_PARSED, start);
+    player.on(window.Hls.Events.MANIFEST_PARSED, () => {
+      if (request !== playbackRequest) return;
+      updateQualities();
+      start(media, request);
+    });
     player.loadSource(address.href);
     player.attachMedia(media);
   } else {
     media.src = address.href;
-    start();
+    start(media, request);
   }
 }
 
-async function loadCatalog(filename) {
+function move(direction) {
+  if (!matches.length) return;
+  const index = matches.indexOf(activeStation);
+  const next = index < 0 ? (direction > 0 ? 0 : matches.length - 1)
+    : (index + direction + matches.length) % matches.length;
+  selectStation(matches[next]);
+}
+
+function togglePlayback() {
+  if (!activeStation) return;
+  const media = currentMedia();
+  if (media.paused) start(media, playbackRequest);
+  else media.pause();
+}
+
+function buildRail() {
+  rail.replaceChildren(...stations.filter(station => station.kind === 'tv').map(station => {
+    const button = document.createElement('button');
+    button.station = station;
+    button.textContent = station.name;
+    button.addEventListener('click', () => selectStation(station));
+    return button;
+  }));
+}
+
+async function loadCatalog(filename, kind) {
   const response = await fetch(`../Shared/${filename}.json`);
   if (!response.ok) throw new Error('Station catalog unavailable');
-  return (await response.json()).filter(station => /^https?:\/\//i.test(station.url));
+  return (await response.json()).filter(station => /^https?:\/\//i.test(station.url))
+    .map(station => ({ ...station, kind }));
 }
 
 for (const tab of tabs) {
   tab.addEventListener('click', () => {
     type = tab.dataset.type;
+    search.value = '';
     for (const button of tabs) button.setAttribute('aria-pressed', String(button === tab));
     render();
+    catalog.scrollTop = 0;
   });
 }
 search.addEventListener('input', render);
+playButton.addEventListener('click', togglePlayback);
+videoPlay.addEventListener('click', togglePlayback);
+mute.addEventListener('click', () => {
+  video.muted = !video.muted;
+  mute.setAttribute('aria-pressed', String(video.muted));
+});
+byId('volume').addEventListener('input', event => {
+  audio.volume = video.volume = Number(event.target.value);
+});
+byId('previous').addEventListener('click', () => move(-1));
+byId('next').addEventListener('click', () => move(1));
+reveal.addEventListener('click', showControls);
+reveal.addEventListener('focus', showControls);
+stage.addEventListener('pointermove', showControls);
+stage.addEventListener('wheel', showControls, { passive: true });
+stage.addEventListener('focusout', showControls);
+gear.addEventListener('click', () => showQuality(qualityMenu.hidden));
+quality.addEventListener('change', () => {
+  if (player) player.currentLevel = Number(quality.value);
+});
+expand.addEventListener('click', toggleFullScreen);
+document.addEventListener('fullscreenchange', syncFullScreen);
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  if (!qualityMenu.hidden) {
+    showQuality(false);
+    gear.focus();
+  } else if (stage.classList.contains('viewport')) {
+    void leaveFullScreen();
+    expand.focus();
+  }
+});
+for (const media of [audio, video]) {
+  media.addEventListener('play', updatePlayButtons);
+  media.addEventListener('pause', updatePlayButtons);
+}
+video.addEventListener('playing', showControls);
+video.addEventListener('pause', showControls);
+video.addEventListener('resize', updateResolution);
 
 try {
-  const [radio, tv] = await Promise.all([loadCatalog('stations'), loadCatalog('television')]);
-  stations = { radio, tv };
+  const [radio, tv] = await Promise.all([loadCatalog('stations', 'radio'), loadCatalog('television', 'tv')]);
+  stations = [...radio, ...tv];
   render();
+  buildRail();
 } catch {
   count.textContent = 'The station list could not load. Try reloading the page.';
 }
