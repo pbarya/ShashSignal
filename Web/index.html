@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102428">
+<meta name="description" content="Listen to Indian radio and watch live news and music TV.">
+<title>ShashSignal · Indian Radio &amp; TV</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/hls.js@1.6.15/dist/hls.min.js"
+  integrity="sha384-iZBI1/lW9u8FcBjxuQ8nPTsU7TXhZNtzkV8H3gQHSTgz+VYQoKWqGlBHqhO84alJ"
+  crossorigin="anonymous"></script>
+<script type="module" src="./player.js"></script>
+</head>
+<body>
+<header><div class="brand">ShashSignal</div><span>v0 Beta</span></header>
+<main>
+  <h1>Indian radio &amp; TV</h1>
+  <section class="player" aria-labelledby="now-playing">
+    <h2 id="now-playing">Choose a station</h2>
+    <video controls playsinline hidden aria-label="Live television"></video>
+    <audio controls hidden aria-label="Live radio"></audio>
+    <p id="status" role="status">Select a channel from the list.</p>
+    <a id="provider" target="_blank" rel="noopener noreferrer" hidden>Open provider stream ↗</a>
+  </section>
+  <section class="catalog" aria-label="Station directory">
+    <div class="filters" role="group" aria-label="Station type">
+      <button type="button" data-type="radio" aria-pressed="true">Radio</button>
+      <button type="button" data-type="tv" aria-pressed="false">Live TV</button>
+    </div>
+    <label for="search">Find a station</label>
+    <input id="search" type="search" placeholder="Search by name, city, or language">
+    <p id="count" role="status"></p>
+    <ul id="stations"></ul>
+  </section>
+</main>
+<footer>Playback depends on the provider and your location. <a href="https://github.com/pbarya/ShashSignal/blob/main/PRIVACY.md">Privacy</a></footer>
+</body>
+</html>
