@@ -2,7 +2,11 @@
 
 Free Indian FM radio and live TV for people living away from their home city or country. Listen to music, news, and regional programming from existing live feeds.
 
+**[Enjoy ShashSignal online](https://pbarya.github.io/ShashSignal/Web/)**. Open it in your browser to listen to radio or watch live TV.
+
 ShashSignal inserts no ads, collects no user data, and requires no account. It connects directly to stream providers, which may log requests or include ads. A feed must already be available from your location. The app does not host or rebroadcast programming or bypass geographic restrictions, paywalls, or copyright protections. See [Privacy](PRIVACY.md) and [Third-party notices](THIRD_PARTY.md).
+
+Broadcasters and their rights holders own the programming. The ShashSignal maintainer does not own the content or take responsibility for what third-party feeds broadcast or whether a feed is available. You can check any live feed directly with its provider using **Open provider stream** in the web app.
 
 ## Downloads
 
