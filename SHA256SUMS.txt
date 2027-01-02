@@ -1,4 +1,0 @@
-40c9a3002f91ba2039f89a99e0ebc8a9df84e657b76bb699a36823fd862b721c  ShashSignal-Beta1-Windows.zip
-b9491ec69fce78268e1762ac858699af1566ccb79b3729febe6a7606d86f25d3  ShashSignal-Beta1-iOS-Source.zip
-e0f0bf427f1d2f7fbd3c1cc616e5b1edfdac8c1b11d46847740dd8c25ac3e493  ShashSignal-Beta1-macOS.zip
-211bbb7afb52fe1e380722d40d3db55996ae947f6c920e915882d3b74966dee3  ShashSignal-Beta1-Android.apk

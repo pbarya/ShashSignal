@@ -1,0 +1,16 @@
+.DS_Store
+*.log
+*.idsig
+*.p12
+*.jks
+*.keystore
+.env
+.env.*
+.android-signing/
+.android-tools/
+.build-cache/
+Builds/
+Android/assets/stations.json
+DerivedData/
+xcuserdata/
+*.xcuserstate

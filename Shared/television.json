@@ -1,0 +1,211 @@
+[
+  {
+    "name": "Aaj Tak",
+    "url": "https://feeds.intoday.in/aajtak/api/master.m3u8",
+    "group": "Live TV",
+    "languages": "Hindi",
+    "region": "India",
+    "section": "National news",
+    "macPlaybackURL": "https://feeds.intoday.in/aajtak/api/aajtakhd/master.m3u8"
+  },
+  {
+    "name": "Zee News",
+    "url": "https://dknttpxmr0dwf.cloudfront.net/index_57.m3u8",
+    "group": "Live TV",
+    "languages": "Hindi",
+    "region": "India",
+    "section": "National news"
+  },
+  {
+    "name": "ABP News",
+    "url": "https://abpmitv.akamaized.net/hls/live/2042842/abpnews/master.m3u8",
+    "group": "Live TV",
+    "languages": "Hindi",
+    "region": "India",
+    "section": "National news"
+  },
+  {
+    "name": "ABP Ganga",
+    "url": "https://d2l4ar6y3mrs4k.cloudfront.net/live-streaming/ganga-livetv/master.m3u8",
+    "group": "Live TV",
+    "languages": "Hindi",
+    "region": "Uttar Pradesh Uttarakhand",
+    "section": "UP & Uttarakhand"
+  },
+  {
+    "name": "DD News",
+    "url": "https://mumbai-edge.smartplaytv.in/DDNews/index.m3u8",
+    "group": "Live TV",
+    "languages": "Hindi",
+    "region": "India",
+    "section": "National news"
+  },
+  {
+    "name": "NDTV India",
+    "url": "https://backupndtvindiaelemarchana.akamaized.net/hls/live/2004134/ndtvindia/master_1.m3u8",
+    "group": "Live TV",
+    "languages": "Hindi",
+    "region": "India",
+    "section": "National news"
+  },
+  {
+    "name": "India TV",
+    "url": "https://vg-indiatv-waves.vgcdn.net/vglive-sk-394591/playlist.m3u8",
+    "group": "Live TV",
+    "languages": "Hindi",
+    "region": "India",
+    "section": "National news"
+  },
+  {
+    "name": "News18 India",
+    "url": "https://n18syndication.akamaized.net/bpk-tv/News18_India_NW18_MOB/output01/master.m3u8",
+    "group": "Live TV",
+    "languages": "Hindi",
+    "region": "India",
+    "section": "National news"
+  },
+  {
+    "name": "TV9 Bharatvarsh",
+    "url": "https://amg01106-amg01106c2-amgplt0747.playout.now3.amagi.tv/amg01106c2/hls.m3u8",
+    "group": "Live TV",
+    "languages": "Hindi",
+    "region": "India",
+    "section": "National news"
+  },
+  {
+    "name": "News18 UP Uttarakhand",
+    "url": "https://n18syndication.akamaized.net/bpk-tv/News18_UP_Uttarakhand_NW18_MOB/output01/master.m3u8",
+    "group": "Live TV",
+    "languages": "Hindi",
+    "region": "Uttar Pradesh Uttarakhand",
+    "section": "UP & Uttarakhand"
+  },
+  {
+    "name": "Zee UP Uttarakhand",
+    "url": "https://duw35ict5q7th.cloudfront.net/index_3.m3u8",
+    "group": "Live TV",
+    "languages": "Hindi",
+    "region": "Uttar Pradesh Uttarakhand",
+    "section": "UP & Uttarakhand"
+  },
+  {
+    "name": "News State UP Uttarakhand",
+    "url": "https://jmp2.uk/stvp-IN3000846P",
+    "group": "Live TV",
+    "languages": "Hindi",
+    "region": "Uttar Pradesh Uttarakhand",
+    "section": "UP & Uttarakhand"
+  },
+  {
+    "name": "DD Uttar Pradesh",
+    "url": "https://cdn.pishow.tv/ott/live/36/master.m3u8",
+    "group": "Live TV",
+    "languages": "Hindi",
+    "region": "Uttar Pradesh Uttarakhand",
+    "section": "UP & Uttarakhand"
+  },
+  {
+    "name": "DD Uttarakhand",
+    "url": "https://cdn.pishow.tv/ott/live/17/master.m3u8",
+    "group": "Live TV",
+    "languages": "Hindi",
+    "region": "Uttar Pradesh Uttarakhand",
+    "section": "UP & Uttarakhand"
+  },
+  {
+    "name": "Network 10",
+    "url": "https://mumbai-edge.smartplaytv.in/Network10/index.m3u8",
+    "group": "Live TV",
+    "languages": "Hindi",
+    "region": "Uttar Pradesh Uttarakhand",
+    "section": "UP & Uttarakhand"
+  },
+  {
+    "name": "India Voice",
+    "url": "https://d1msejlow1t3l4.cloudfront.net/fta/indiavoice/playlist.m3u8",
+    "group": "Live TV",
+    "languages": "Hindi",
+    "region": "Uttar Pradesh Uttarakhand",
+    "section": "UP & Uttarakhand"
+  },
+  {
+    "name": "UP NOW",
+    "url": "http://45.122.122.61:8080/UPNOW/video.m3u8",
+    "group": "Live TV",
+    "languages": "Hindi",
+    "region": "Uttar Pradesh Uttarakhand",
+    "section": "UP & Uttarakhand"
+  },
+  {
+    "name": "Zoom",
+    "url": "https://dai.google.com/linear/hls/event/JCAm25qkRXiKcK1AJMlvKQ/master.m3u8",
+    "group": "Live TV",
+    "languages": "Hindi",
+    "region": "India",
+    "section": "Music TV"
+  },
+  {
+    "name": "9XM",
+    "url": "https://wiselp.wiseplayout.com/9XM/master.m3u8",
+    "group": "Live TV",
+    "languages": "Hindi",
+    "region": "India",
+    "section": "Music TV"
+  },
+  {
+    "name": "9X Jalwa",
+    "url": "https://wiselp.wiseplayout.com/9X_Jalwa/master.m3u8",
+    "group": "Live TV",
+    "languages": "Hindi",
+    "region": "India",
+    "section": "Music TV"
+  },
+  {
+    "name": "Mastiii",
+    "url": "https://mumbai-edge.smartplaytv.in/MastiMusic/index.m3u8",
+    "group": "Live TV",
+    "languages": "Hindi",
+    "region": "India",
+    "section": "Music TV"
+  },
+  {
+    "name": "Music India",
+    "url": "https://fta.ektv.in/live/158/master.m3u8",
+    "group": "Live TV",
+    "languages": "Hindi",
+    "region": "India",
+    "section": "Music TV"
+  },
+  {
+    "name": "9X Tashan",
+    "url": "https://amg01281-9xmediapvtltd-9xtashan-samsungin-xz1sd.amagi.tv/playlist/amg01281-9xmediapvtltd-9xtashan-samsungin/playlist.m3u8",
+    "group": "Live TV",
+    "languages": "Punjabi",
+    "region": "India",
+    "section": "Music TV"
+  },
+  {
+    "name": "PTC Music",
+    "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/f913cf893c594f73b114216e74a2efbc/index.m3u8",
+    "group": "Live TV",
+    "languages": "Punjabi",
+    "region": "India",
+    "section": "Music TV"
+  },
+  {
+    "name": "Balle Balle HD",
+    "url": "https://mcncdndigital.com/BalleBalle/livestream/playlist.m3u8",
+    "group": "Live TV",
+    "languages": "Punjabi",
+    "region": "India",
+    "section": "Music TV"
+  },
+  {
+    "name": "Sangeet Bhojpuri",
+    "url": "https://fta.ektv.in/live/349/master.m3u8",
+    "group": "Live TV",
+    "languages": "Bhojpuri",
+    "region": "India",
+    "section": "Music TV"
+  }
+]

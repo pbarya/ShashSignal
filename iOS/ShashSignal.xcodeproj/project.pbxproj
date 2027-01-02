@@ -1,0 +1,31 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = {};
+ objectVersion = 56;
+ objects = {
+ A10000000000000000000001 = {isa = PBXProject; buildConfigurationList = A10000000000000000000002; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; knownRegions = (en, Base); mainGroup = A10000000000000000000003; productRefGroup = A10000000000000000000004; projectDirPath = ""; projectRoot = ""; targets = (A10000000000000000000005); };
+ A10000000000000000000002 = {isa = XCConfigurationList; buildConfigurations = (A10000000000000000000006, A10000000000000000000007); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+ A10000000000000000000003 = {isa = PBXGroup; children = (A10000000000000000000008, A10000000000000000000009, A10000000000000000000010, A10000000000000000000021, A10000000000000000000004); sourceTree = "<group>"; };
+ A10000000000000000000004 = {isa = PBXGroup; children = (A10000000000000000000011); name = Products; sourceTree = "<group>"; };
+ A10000000000000000000005 = {isa = PBXNativeTarget; buildConfigurationList = A10000000000000000000012; buildPhases = (A10000000000000000000013, A10000000000000000000014); buildRules = (); dependencies = (); name = ShashSignal; productName = ShashSignal; productReference = A10000000000000000000011; productType = "com.apple.product-type.application"; };
+ A10000000000000000000006 = {isa = XCBuildConfiguration; name = Debug; buildSettings = {SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SWIFT_VERSION = 5.0; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; }; };
+ A10000000000000000000007 = {isa = XCBuildConfiguration; name = Release; buildSettings = {SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SWIFT_VERSION = 5.0; }; };
+ A10000000000000000000008 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Player.swift; sourceTree = "<group>"; };
+ A10000000000000000000009 = {isa = PBXFileReference; lastKnownFileType = text.json; path = ../Shared/stations.json; sourceTree = "<group>"; };
+ A10000000000000000000010 = {isa = PBXFileReference; lastKnownFileType = text.json; path = ../Shared/television.json; sourceTree = "<group>"; };
+ A10000000000000000000011 = {isa = PBXFileReference; explicitFileType = wrapper.application; path = ShashSignal.app; sourceTree = BUILT_PRODUCTS_DIR; };
+ A10000000000000000000012 = {isa = XCConfigurationList; buildConfigurations = (A10000000000000000000015, A10000000000000000000016); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+ A10000000000000000000013 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000017); runOnlyForDeploymentPostprocessing = 0; };
+ A10000000000000000000014 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000018, A10000000000000000000019, A10000000000000000000022); runOnlyForDeploymentPostprocessing = 0; };
+ A10000000000000000000015 = {isa = XCBuildConfiguration; name = Debug; baseConfigurationReference = A10000000000000000000020; buildSettings = {}; };
+ A10000000000000000000016 = {isa = XCBuildConfiguration; name = Release; baseConfigurationReference = A10000000000000000000020; buildSettings = {}; };
+ A10000000000000000000017 = {isa = PBXBuildFile; fileRef = A10000000000000000000008; };
+ A10000000000000000000018 = {isa = PBXBuildFile; fileRef = A10000000000000000000009; };
+ A10000000000000000000019 = {isa = PBXBuildFile; fileRef = A10000000000000000000010; };
+ A10000000000000000000020 = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = App.xcconfig; sourceTree = "<group>"; };
+ A10000000000000000000021 = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+ A10000000000000000000022 = {isa = PBXBuildFile; fileRef = A10000000000000000000021; };
+ };
+ rootObject = A10000000000000000000001;
+}

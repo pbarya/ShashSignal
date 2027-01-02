@@ -1,0 +1,55 @@
+#EXTM3U
+#EXTINF:-1 group-title="Lucknow",107.8 Radio Jaighosh Lucknow
+https://d2jiaf2c7qekyd.cloudfront.net/radiojaighosh.m3u8
+#EXTINF:-1 group-title="Lucknow",90.4 CMS Radio Lucknow
+https://streamasiahlscdn.atc-labs.com/CMSStream1.m3u8
+#EXTINF:-1 group-title="Lucknow",90.8 BBD FM Lucknow
+https://d2mikqnsfbn9hw.cloudfront.net/bbdradioone.m3u8
+#EXTINF:-1 group-title="Lucknow",Akashvani Lucknow
+https://radio.wavespb.com/live/75c01e54cb46ad29/75c01e54cb46ad29.m3u8
+#EXTINF:-1 group-title="Lucknow",FM Rainbow Lucknow
+https://radio.wavespb.com/live/81c465a355a1ea65/81c465a355a1ea65.m3u8
+#EXTINF:-1 group-title="Delhi",Akashvani Aaradhana
+https://d3r9rhourdc02u.cloudfront.net/assets/radio/airdelhi05/air005_Auto.m3u8
+#EXTINF:-1 group-title="Delhi",FM Gold Delhi
+https://d3r9rhourdc02u.cloudfront.net/assets/radio/airdelhi03/air003_Auto.m3u8
+#EXTINF:-1 group-title="Delhi",FM Rainbow Delhi
+https://d3r9rhourdc02u.cloudfront.net/assets/radio/airdelhi02/air002_Auto.m3u8
+#EXTINF:-1 group-title="Delhi",Indraprastha
+https://d3r9rhourdc02u.cloudfront.net/assets/radio/airdelhi06/air006_Auto.m3u8
+#EXTINF:-1 group-title="Delhi",VBS Delhi
+https://d3r9rhourdc02u.cloudfront.net/assets/radio/airdelhi04/air004_Auto.m3u8
+#EXTINF:-1 group-title="Kanpur",Akashvani Kanpur
+https://radio.wavespb.com/live/278ca8613f27411e/278ca8613f27411e.m3u8
+#EXTINF:-1 group-title="Kanpur",FM Rainbow Kanpur
+https://radio.wavespb.com/live/c0df5324304ad39e/c0df5324304ad39e.m3u8
+#EXTINF:-1 group-title="News",Akashvani Live News 24x7
+https://d3r9rhourdc02u.cloudfront.net/assets/radio/airdelhi01/air001_Auto.m3u8
+#EXTINF:-1 group-title="News",News Radio (India)
+https://a2.asurahosting.com:8160/radio.mp3
+#EXTINF:-1 group-title="News",News Radio Hindi (न्यूज़ रेडियो हिंदी)
+https://a1.asurahosting.com/listen/news_radio_hindi/radio.mp3
+#EXTINF:-1 group-title="Haryanvi music",Radio Haryanvi
+http://weareharyanvi.com:8000/listen
+#EXTINF:-1 group-title="Haryanvi music",Radio Kasoot Live
+https://azuracast.radiokasoot.com/radio/8000/listen
+#EXTINF:-1 group-title="Haryana regional",Akashvani Hisar
+https://radio.wavespb.com/live/d3f37eacc0dc6495/d3f37eacc0dc6495.m3u8
+#EXTINF:-1 group-title="Haryana regional",Akashvani Kurukshetra
+https://radio.wavespb.com/live/f71ea3f12ae3111c/f71ea3f12ae3111c.m3u8
+#EXTINF:-1 group-title="Haryana regional",Akashvani Rohtak
+https://radio.wavespb.com/live/d617676f1e7ac0a1/d617676f1e7ac0a1.m3u8
+#EXTINF:-1 group-title="Punjabi",Akashvani Bhatinda
+https://radio.wavespb.com/live/8651d3d0c2021750/8651d3d0c2021750.m3u8
+#EXTINF:-1 group-title="Punjabi",Akashvani Chandigarh
+https://radio.wavespb.com/live/db4a912ff7882d9d/db4a912ff7882d9d.m3u8
+#EXTINF:-1 group-title="Punjabi",Akashvani Ludhiana
+https://radio.wavespb.com/live/1a7150879f9e362c/1a7150879f9e362c.m3u8
+#EXTINF:-1 group-title="Punjabi",Akashvani Patiala
+https://radio.wavespb.com/live/8d1636496b33c77e/8d1636496b33c77e.m3u8
+#EXTINF:-1 group-title="Punjabi",Akashvani Punjabi
+https://radio.wavespb.com/live/5adc4acbbdd1f6cf/5adc4acbbdd1f6cf.m3u8
+#EXTINF:-1 group-title="Punjabi",FM Rainbow Jalandhar
+https://radio.wavespb.com/live/027744169f5fad66/027744169f5fad66.m3u8
+#EXTINF:-1 group-title="Hindi",Vividh Bharati
+https://radio.wavespb.com/live/146ed6ec6dea5a24/146ed6ec6dea5a24.m3u8
